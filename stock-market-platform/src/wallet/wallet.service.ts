@@ -214,7 +214,7 @@ export class WalletService {
     const member = await this.memberModel.findById(memberId);
     if (!member) throw new NotFoundException('Member not found');
 
-    const holdHours = Number(this.config.get<string>('WITHDRAWAL_HOLD_HOURS'));
+    const holdHours = Number(this.config.getOrThrow<string>('WITHDRAWAL_HOLD_HOURS'));
     if (member.lastDepositAt) {
       const hoursSinceDeposit = (Date.now() - member.lastDepositAt.getTime()) / 1000 / 3600;
       if (hoursSinceDeposit < holdHours) {

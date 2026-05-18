@@ -29,9 +29,11 @@ import { validateEnvironment } from './config/env.validation';
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (config: ConfigService) => ({
-        uri: config.get<string>('MONGODB_URI'),
-        maxPoolSize: Number(config.get<string>('MONGODB_MAX_POOL_SIZE') ?? 100),
-        serverSelectionTimeoutMS: 5000,
+        uri: config.getOrThrow<string>('MONGODB_URI'),
+        maxPoolSize: Number(config.getOrThrow<string>('MONGODB_MAX_POOL_SIZE')),
+        serverSelectionTimeoutMS: Number(
+          config.getOrThrow<string>('MONGODB_SERVER_SELECTION_TIMEOUT_MS'),
+        ),
       }),
       inject: [ConfigService],
     }),
@@ -41,8 +43,8 @@ import { validateEnvironment } from './config/env.validation';
       imports: [ConfigModule],
       useFactory: (config: ConfigService) => [
         {
-          ttl: Number(config.get<string>('THROTTLE_TTL')) * 1000,
-          limit: Number(config.get<string>('THROTTLE_LIMIT')),
+          ttl: Number(config.getOrThrow<string>('THROTTLE_TTL')) * 1000,
+          limit: Number(config.getOrThrow<string>('THROTTLE_LIMIT')),
         },
       ],
       inject: [ConfigService],

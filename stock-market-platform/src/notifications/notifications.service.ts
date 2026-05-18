@@ -19,11 +19,11 @@ export class NotificationsService {
     private alertModel: Model<PriceAlertDocument>,
   ) {
     this.transporter = nodemailer.createTransport({
-      host: this.config.get<string>('MAIL_HOST'),
-      port: this.config.get<number>('MAIL_PORT'),
+      host: this.config.getOrThrow<string>('MAIL_HOST'),
+      port: Number(this.config.getOrThrow<string>('MAIL_PORT')),
       auth: {
-        user: this.config.get<string>('MAIL_USER'),
-        pass: this.config.get<string>('MAIL_PASS'),
+        user: this.config.getOrThrow<string>('MAIL_USER'),
+        pass: this.config.getOrThrow<string>('MAIL_PASS'),
       },
     });
   }
@@ -31,7 +31,7 @@ export class NotificationsService {
   private async send(to: string, subject: string, html: string): Promise<void> {
     try {
       await this.transporter.sendMail({
-        from: `"Stock Market" <${this.config.get<string>('MAIL_FROM')}>`,
+        from: `"Stock Market" <${this.config.getOrThrow<string>('MAIL_FROM')}>`,
         to,
         subject,
         html,
@@ -43,11 +43,13 @@ export class NotificationsService {
   }
 
   async sendOtp(email: string, otp: string): Promise<void> {
+    const expiresMinutes = this.config.getOrThrow<string>('OTP_EXPIRES_MINUTES');
+
     await this.send(
       email,
       'Your OTP Verification Code',
       `<p>Your verification code is: <strong>${otp}</strong></p>
-       <p>This code expires in 10 minutes.</p>`,
+       <p>This code expires in ${expiresMinutes} minutes.</p>`,
     );
   }
 

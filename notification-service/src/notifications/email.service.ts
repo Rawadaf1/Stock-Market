@@ -8,14 +8,14 @@ export class EmailService {
   private readonly transporter: nodemailer.Transporter;
 
   constructor(private config: ConfigService) {
-    const port = Number(this.config.get<string>('MAIL_PORT') ?? 587);
+    const port = Number(this.config.getOrThrow<string>('MAIL_PORT'));
 
     this.transporter = nodemailer.createTransport({
-      host: this.config.get<string>('MAIL_HOST'),
+      host: this.config.getOrThrow<string>('MAIL_HOST'),
       port,
       auth: {
-        user: this.config.get<string>('MAIL_USER'),
-        pass: this.config.get<string>('MAIL_PASS'),
+        user: this.config.getOrThrow<string>('MAIL_USER'),
+        pass: this.config.getOrThrow<string>('MAIL_PASS'),
       },
     });
   }
@@ -26,7 +26,7 @@ export class EmailService {
     for (let attempt = 1; attempt <= 3; attempt += 1) {
       try {
         await this.transporter.sendMail({
-          from: this.config.get<string>('MAIL_FROM') ?? 'noreply@stockmarket.com',
+          from: this.config.getOrThrow<string>('MAIL_FROM'),
           to,
           subject,
           html,

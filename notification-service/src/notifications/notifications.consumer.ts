@@ -1,5 +1,6 @@
 import { Controller, Logger } from '@nestjs/common';
 import { MessagePattern, Payload } from '@nestjs/microservices';
+import { ConfigService } from '@nestjs/config';
 import { EmailService } from './email.service';
 import {
   KAFKA_TOPICS,
@@ -15,16 +16,21 @@ import {
 export class NotificationsConsumer {
   private readonly logger = new Logger(NotificationsConsumer.name);
 
-  constructor(private readonly emailService: EmailService) {}
+  constructor(
+    private readonly emailService: EmailService,
+    private readonly config: ConfigService,
+  ) {}
 
   @MessagePattern(KAFKA_TOPICS.NOTIFICATION_OTP)
   async handleOtp(@Payload() payload: OtpPayload): Promise<void> {
     this.logger.log(`[OTP] Sending to ${payload.email}`);
+    const expiresMinutes = this.config.getOrThrow<string>('OTP_EXPIRES_MINUTES');
+
     await this.emailService.send(
       payload.email,
       'Your OTP Verification Code',
       `<p>Your verification code is: <strong>${payload.otp}</strong></p>
-       <p>This code expires in 10 minutes.</p>`,
+       <p>This code expires in ${expiresMinutes} minutes.</p>`,
     );
   }
 
