@@ -15,7 +15,7 @@ async function bootstrap(): Promise<void> {
   app.setGlobalPrefix('api/v1');
 
   const config = app.get(ConfigService);
-  const bodyLimit = config.get<string>('REQUEST_BODY_LIMIT') ?? '1mb';
+  const bodyLimit = config.getOrThrow<string>('REQUEST_BODY_LIMIT');
   app.use(json({ limit: bodyLimit }));
   app.use(urlencoded({ extended: true, limit: bodyLimit }));
 
@@ -31,7 +31,7 @@ async function bootstrap(): Promise<void> {
   // Global interceptors
   app.useGlobalInterceptors(
     new LoggingInterceptor(),
-    new RequestTimeoutInterceptor(Number(config.get<string>('REQUEST_TIMEOUT_MS') ?? 15000)),
+    new RequestTimeoutInterceptor(Number(config.getOrThrow<string>('REQUEST_TIMEOUT_MS'))),
     new TransformInterceptor(),
   );
 
@@ -41,7 +41,7 @@ async function bootstrap(): Promise<void> {
   // CORS
   app.enableCors();
 
-  const port = Number(config.get<string>('PORT'));
+  const port = Number(config.getOrThrow<string>('PORT'));
   await app.listen(port);
   console.log(`Stock Market Platform running on http://localhost:${port}/api/v1`);
 }

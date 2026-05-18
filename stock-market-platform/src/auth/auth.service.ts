@@ -27,10 +27,13 @@ export class AuthService {
   ) {}
 
   private getOtpExpiresMinutes(): number {
-    const configuredMinutes = this.config.get<string | number>('OTP_EXPIRES_MINUTES');
-    const expiresMinutes = Number(configuredMinutes ?? 10);
+    const expiresMinutes = Number(this.config.getOrThrow<string>('OTP_EXPIRES_MINUTES'));
 
-    return Number.isFinite(expiresMinutes) && expiresMinutes > 0 ? expiresMinutes : 10;
+    if (!Number.isFinite(expiresMinutes) || expiresMinutes <= 0) {
+      throw new Error('OTP_EXPIRES_MINUTES must be a positive number');
+    }
+
+    return expiresMinutes;
   }
 
   private isMemberOtpExpired(member: MemberDocument): boolean {

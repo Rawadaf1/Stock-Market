@@ -18,16 +18,20 @@ class EnvironmentVariables {
   declare NODE_ENV: string;
 
   @IsNumberString()
-  declare MONGODB_PORT: string;
+  @IsOptional()
+  declare MONGODB_PORT?: string;
 
   @IsNumberString()
-  declare ZOOKEEPER_PORT: string;
+  @IsOptional()
+  declare ZOOKEEPER_PORT?: string;
 
   @IsNumberString()
-  declare KAFKA_PORT: string;
+  @IsOptional()
+  declare KAFKA_PORT?: string;
 
   @IsNumberString()
-  declare KAFKA_INTERNAL_PORT: string;
+  @IsOptional()
+  declare KAFKA_INTERNAL_PORT?: string;
 
   @IsString()
   @IsNotEmpty()
@@ -35,11 +39,14 @@ class EnvironmentVariables {
 
   @IsString()
   @IsNotEmpty()
-  declare MONGODB_DOCKER_URI: string;
+  @IsOptional()
+  declare MONGODB_DOCKER_URI?: string;
 
   @IsNumberString()
-  @IsOptional()
-  declare MONGODB_MAX_POOL_SIZE?: string;
+  declare MONGODB_MAX_POOL_SIZE: string;
+
+  @IsNumberString()
+  declare MONGODB_SERVER_SELECTION_TIMEOUT_MS: string;
 
   @IsString()
   @MinLength(32)
@@ -55,11 +62,15 @@ class EnvironmentVariables {
 
   @IsString()
   @IsNotEmpty()
-  declare KAFKA_DOCKER_BROKERS: string;
+  declare KAFKA_CLIENT_ID: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @IsOptional()
+  declare KAFKA_DOCKER_BROKERS?: string;
 
   @IsNumberString()
-  @IsOptional()
-  declare KAFKA_PUBLISH_TIMEOUT_MS?: string;
+  declare KAFKA_PUBLISH_TIMEOUT_MS: string;
 
   @IsString()
   @IsNotEmpty()
@@ -93,16 +104,14 @@ class EnvironmentVariables {
   declare THROTTLE_LIMIT: string;
 
   @IsString()
-  @IsOptional()
-  declare REQUEST_BODY_LIMIT?: string;
+  @IsNotEmpty()
+  declare REQUEST_BODY_LIMIT: string;
 
   @IsNumberString()
-  @IsOptional()
-  declare REQUEST_TIMEOUT_MS?: string;
+  declare REQUEST_TIMEOUT_MS: string;
 
   @IsNumberString()
-  @IsOptional()
-  declare ANALYTICS_MAX_TIME_MS?: string;
+  declare ANALYTICS_MAX_TIME_MS: string;
 
   @IsEmail()
   declare ADMIN_EMAIL: string;
@@ -116,8 +125,7 @@ class EnvironmentVariables {
   declare PAYMENT_SIMULATOR_SECRET: string;
 
   @IsNumberString()
-  @IsOptional()
-  declare NEGATIVE_BALANCE_ALERT_REFRESH_HOUR?: string;
+  declare NEGATIVE_BALANCE_ALERT_REFRESH_HOUR: string;
 }
 
 export function validateEnvironment(config: Record<string, unknown>) {

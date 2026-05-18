@@ -19,9 +19,9 @@ export class KafkaProducerService implements OnModuleInit, OnModuleDestroy {
   private producer: Producer;
 
   constructor(private config: ConfigService) {
-    this.publishTimeoutMs = Number(this.config.get<string>('KAFKA_PUBLISH_TIMEOUT_MS') ?? 1500);
+    this.publishTimeoutMs = Number(this.config.getOrThrow<string>('KAFKA_PUBLISH_TIMEOUT_MS'));
     const kafka = new Kafka({
-      clientId: 'stock-market-core',
+      clientId: this.config.getOrThrow<string>('KAFKA_CLIENT_ID'),
       brokers: this.config.getOrThrow<string>('KAFKA_BROKERS').split(','),
       requestTimeout: this.publishTimeoutMs,
     });

@@ -58,8 +58,13 @@ export class AnalyticsService implements OnApplicationBootstrap, OnApplicationSh
   ) {}
 
   private getAnalyticsMaxTimeMS(): number {
-    const configured = Number(this.config.get<string>('ANALYTICS_MAX_TIME_MS') ?? 5000);
-    return Number.isFinite(configured) && configured > 0 ? configured : 5000;
+    const configured = Number(this.config.getOrThrow<string>('ANALYTICS_MAX_TIME_MS'));
+
+    if (!Number.isFinite(configured) || configured <= 0) {
+      throw new Error('ANALYTICS_MAX_TIME_MS must be a positive number');
+    }
+
+    return configured;
   }
 
   async onApplicationBootstrap(): Promise<void> {
@@ -442,7 +447,9 @@ export class AnalyticsService implements OnApplicationBootstrap, OnApplicationSh
   }
 
   private scheduleNextNegativeBalanceRefresh(): void {
-    const refreshHour = Number(this.config.get<string>('NEGATIVE_BALANCE_ALERT_REFRESH_HOUR') ?? 0);
+    const refreshHour = Number(
+      this.config.getOrThrow<string>('NEGATIVE_BALANCE_ALERT_REFRESH_HOUR'),
+    );
     const now = new Date();
     const nextRun = new Date(now);
     nextRun.setHours(refreshHour, 0, 0, 0);

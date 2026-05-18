@@ -36,8 +36,8 @@ export class EmailThrottleGuard implements CanActivate {
       return true;
     }
 
-    const ttlMs = Number(this.config.get<string>('THROTTLE_TTL')) * 1000;
-    const limit = Number(this.config.get<string>('THROTTLE_LIMIT'));
+    const ttlMs = Number(this.config.getOrThrow<string>('THROTTLE_TTL')) * 1000;
+    const limit = Number(this.config.getOrThrow<string>('THROTTLE_LIMIT'));
     const key = `${request.ip ?? 'unknown'}:${email}:${request.path}`;
     const now = Date.now();
     const current = EmailThrottleGuard.attempts.get(key);
