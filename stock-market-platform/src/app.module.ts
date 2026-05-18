@@ -1,0 +1,67 @@
+import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
+import { ThrottlerModule } from '@nestjs/throttler';
+
+import { KafkaModule } from './common/kafka/kafka.module';
+import { AuthModule } from './auth/auth.module';
+import { MembersModule } from './members/members.module';
+import { StocksModule } from './stocks/stocks.module';
+import { OrdersModule } from './orders/orders.module';
+import { WalletModule } from './wallet/wallet.module';
+import { NotificationsModule } from './notifications/notifications.module';
+import { AnalyticsModule } from './analytics/analytics.module';
+import { CmsModule } from './cms/cms.module';
+import { DatabaseModule } from './database/database.module';
+import { AppController } from './app.controller';
+import { validateEnvironment } from './config/env.validation';
+
+@Module({
+  imports: [
+    // Config must be first
+    ConfigModule.forRoot({
+      isGlobal: true,
+      envFilePath: '../.env',
+      validate: validateEnvironment,
+    }),
+
+    // MongoDB
+    MongooseModule.forRootAsync({
+      imports: [ConfigModule],
+      useFactory: (config: ConfigService) => ({
+        uri: config.get<string>('MONGODB_URI'),
+        maxPoolSize: Number(config.get<string>('MONGODB_MAX_POOL_SIZE') ?? 100),
+        serverSelectionTimeoutMS: 5000,
+      }),
+      inject: [ConfigService],
+    }),
+
+    // Rate limiting for auth endpoints
+    ThrottlerModule.forRootAsync({
+      imports: [ConfigModule],
+      useFactory: (config: ConfigService) => [
+        {
+          ttl: Number(config.get<string>('THROTTLE_TTL')) * 1000,
+          limit: Number(config.get<string>('THROTTLE_LIMIT')),
+        },
+      ],
+      inject: [ConfigService],
+    }),
+
+    // Kafka global producer must come before domain modules
+    KafkaModule,
+
+    // Domain modules
+    AuthModule,
+    MembersModule,
+    StocksModule,
+    OrdersModule,
+    WalletModule,
+    NotificationsModule,
+    AnalyticsModule,
+    CmsModule,
+    DatabaseModule,
+  ],
+  controllers: [AppController],
+})
+export class AppModule {}

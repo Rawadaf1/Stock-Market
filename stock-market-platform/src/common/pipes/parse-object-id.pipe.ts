@@ -1,0 +1,12 @@
+import { PipeTransform, Injectable, BadRequestException } from '@nestjs/common';
+import { isValidObjectId } from '../../util';
+
+@Injectable()
+export class ParseObjectIdPipe implements PipeTransform<string, string> {
+  transform(value: string): string {
+    if (!isValidObjectId(value)) {
+      throw new BadRequestException(`Invalid ObjectId: ${value}`);
+    }
+    return value;
+  }
+}
