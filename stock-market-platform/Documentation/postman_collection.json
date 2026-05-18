@@ -1,0 +1,1852 @@
+﻿{
+    "info":  {
+                 "name":  "Stock Market Platform",
+                 "_postman_id":  "stock-market-platform-2026",
+                 "description":  "Eurisko Backend Academy 2026 â€” Stock Market Platform API",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "base_url",
+                         "value":  "http://localhost:3000/api/v1"
+                     },
+                     {
+                         "key":  "member_token",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "cms_token",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "stock_id",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "member_id",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "transaction_id",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "cms_user_id",
+                         "value":  ""
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "Auth",
+                     "item":  [
+                                  {
+                                      "name":  "Register",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/auth/register",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "register"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"fullName\": \"Adam Smith\",\n  \"email\": \"adam@example.com\",\n  \"nationalId\": \"LB12345678\",\n  \"dateOfBirth\": \"1995-06-15\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "Created",
+                                                           "code":  201,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"message\": \"Registration initiated. Please verify your email with the OTP sent.\" },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Under 18",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"You must be at least 18 years old to register\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Verify OTP",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/auth/verify-otp",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "verify-otp"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"adam@example.com\",\n  \"otp\": \"123456\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"message\": \"Email verified. Please set your password.\" },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Expired OTP",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"OTP has expired. Please request a new one.\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Set Password",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/auth/set-password",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "set-password"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"adam@example.com\",\n  \"password\": \"SecurePass@123\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"message\": \"Password set successfully. You can now login.\" },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Bad Request",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"Email not verified\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Member Login",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/auth/login",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "login"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"adam@example.com\",\n  \"password\": \"SecurePass@123\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"accessToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\" },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Invalid Credentials",
+                                                           "status":  "Unauthorized",
+                                                           "code":  401,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 401,\n  \"message\": \"Invalid credentials\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "CMS Login",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/auth/cms/login",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "cms",
+                                                                               "login"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"omar@stockmarket.com\",\n  \"password\": \"Admin@123456\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"accessToken\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\" },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Unauthorized",
+                                                           "status":  "Unauthorized",
+                                                           "code":  401,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 401,\n  \"message\": \"Invalid credentials\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Resend OTP",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/auth/resend-otp",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "auth",
+                                                                               "resend-otp"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"adam@example.com\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"message\": \"New OTP sent to your email.\" },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Bad Request",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"Member not found\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Members",
+                     "item":  [
+                                  {
+                                      "name":  "Get My Profile",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/members/me",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "members",
+                                                                               "me"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{member_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"64abc123\",\n    \"fullName\": \"Adam Smith\",\n    \"email\": \"adam@example.com\",\n    \"walletBalance\": 1500.00,\n    \"status\": \"active\"\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Unauthorized",
+                                                           "status":  "Unauthorized",
+                                                           "code":  401,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 401,\n  \"message\": \"Invalid or missing token\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "CMS â€” List All Members",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/members?page=1\u0026limit=10\u0026status=active\u0026search=adam",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "members"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "page",
+                                                                                    "value":  "1"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "limit",
+                                                                                    "value":  "10"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "status",
+                                                                                    "value":  "active"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "search",
+                                                                                    "value":  "adam"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"data\": [], \"total\": 0, \"page\": 1, \"limit\": 10 },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"Insufficient permissions\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "CMS â€” Get Member By ID",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/members/{{member_id}}",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "members",
+                                                                               "{{member_id}}"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"{{member_id}}\",\n    \"fullName\": \"Adam Smith\",\n    \"email\": \"adam@example.com\",\n    \"walletBalance\": 1500.00,\n    \"status\": \"active\"\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Not Found",
+                                                           "status":  "Not Found",
+                                                           "code":  404,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 404,\n  \"message\": \"Member not found\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "CMS â€” Suspend Member",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/members/{{member_id}}/suspend",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "members",
+                                                                               "{{member_id}}",
+                                                                               "suspend"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"reason\": \"Suspected fraudulent activity\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"status\": \"suspended\", \"suspensionReason\": \"Suspected fraudulent activity\" },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Already Suspended",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"Member is already suspended\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "CMS â€” Reinstate Member",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/members/{{member_id}}/reinstate",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "members",
+                                                                               "{{member_id}}",
+                                                                               "reinstate"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"reason\": \"Investigation completed and member cleared\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"status\": \"active\" },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Bad Request",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"Member is already active\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "CMS - Get Member Audit Trail",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/members/{{member_id}}/audit",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "members",
+                                                                               "{{member_id}}",
+                                                                               "audit"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{access_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"memberId\": \"{{member_id}}\",\n      \"action\": \"suspended\",\n      \"reason\": \"Suspected fraudulent activity\",\n      \"processedBy\": {\n        \"fullName\": \"Omar Super Admin\",\n        \"email\": \"omar@example.com\",\n        \"role\": \"administrator\"\n      },\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\"\n    }\n  ],\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"Insufficient permissions\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Stocks",
+                     "item":  [
+                                  {
+                                      "name":  "List Stocks",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/stocks?page=1\u0026limit=20",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "stocks"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "page",
+                                                                                    "value":  "1"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "limit",
+                                                                                    "value":  "20"
+                                                                                }
+                                                                            ]
+                                                              }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"data\": [{\n      \"_id\": \"64abc456\",\n      \"ticker\": \"AAPL\",\n      \"companyName\": \"Apple Inc.\",\n      \"sector\": \"Technology\",\n      \"currentPrice\": 182.63,\n      \"isListed\": true\n    }],\n    \"total\": 1,\n    \"page\": 1,\n    \"limit\": 20\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Bad Request",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"Invalid pagination parameters\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Get Stock",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/stocks/{{stock_id}}",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "stocks",
+                                                                               "{{stock_id}}"
+                                                                           ]
+                                                              }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"64abc456\",\n    \"ticker\": \"AAPL\",\n    \"companyName\": \"Apple Inc.\",\n    \"sector\": \"Technology\",\n    \"currentPrice\": 182.63,\n    \"description\": \"Apple Inc. designs and manufactures consumer electronics.\",\n    \"isListed\": true\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Not Found",
+                                                           "status":  "Not Found",
+                                                           "code":  404,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 404,\n  \"message\": \"Stock not found\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Get Price History",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/stocks/{{stock_id}}/history?days=30",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "stocks",
+                                                                               "{{stock_id}}",
+                                                                               "history"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "days",
+                                                                                    "value":  "30"
+                                                                                }
+                                                                            ]
+                                                              }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": [\n    { \"price\": 180.00, \"recordedAt\": \"2025-12-01T00:00:00.000Z\" },\n    { \"price\": 182.63, \"recordedAt\": \"2025-12-15T00:00:00.000Z\" }\n  ],\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Bad Request",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"Invalid ObjectId: invalid-stock-id\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "CMS â€” Create Stock",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/stocks",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "stocks"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"ticker\": \"AAPL\",\n  \"companyName\": \"Apple Inc.\",\n  \"sector\": \"Technology\",\n  \"currentPrice\": 182.63,\n  \"description\": \"Apple Inc. designs and manufactures consumer electronics.\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "Created",
+                                                           "code":  201,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"_id\": \"64abc456\", \"ticker\": \"AAPL\", \"currentPrice\": 182.63, \"isListed\": true },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Duplicate Ticker",
+                                                           "status":  "Conflict",
+                                                           "code":  409,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 409,\n  \"message\": \"Ticker AAPL already exists\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "CMS â€” Update Stock / Price",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/stocks/{{stock_id}}",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "stocks",
+                                                                               "{{stock_id}}"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"currentPrice\": 195.00\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"ticker\": \"AAPL\", \"currentPrice\": 195.00 },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Not Found",
+                                                           "status":  "Not Found",
+                                                           "code":  404,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 404,\n  \"message\": \"Stock not found\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "CMS â€” Delist Stock",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/stocks/{{stock_id}}/delist",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "stocks",
+                                                                               "{{stock_id}}",
+                                                                               "delist"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"ticker\": \"AAPL\", \"isListed\": false },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Not Found",
+                                                           "status":  "Not Found",
+                                                           "code":  404,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 404,\n  \"message\": \"Stock not found\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Orders",
+                     "item":  [
+                                  {
+                                      "name":  "Buy Order",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/orders/buy",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "orders",
+                                                                               "buy"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{member_token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"stockId\": \"{{stock_id}}\",\n  \"shares\": 10\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "Created",
+                                                           "code":  201,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"64order1\",\n    \"type\": \"buy\",\n    \"status\": \"open\",\n    \"shares\": 10,\n    \"pricePerShare\": 182.63,\n    \"totalAmount\": 1826.30\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Insufficient Balance",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"Insufficient balance. Required: $1826.30, Available: $500.00\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Sell Order",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/orders/sell",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "orders",
+                                                                               "sell"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{member_token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"stockId\": \"{{stock_id}}\",\n  \"shares\": 5\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "Created",
+                                                           "code":  201,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"order\": { \"type\": \"sell\", \"shares\": 5, \"totalAmount\": 975.00 },\n    \"profitLoss\": 45.50\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Insufficient Shares",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"Insufficient shares. Held: 3, Requested: 5\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Get Portfolio",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/orders/portfolio",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "orders",
+                                                                               "portfolio"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{member_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"walletBalance\": 500.00,\n    \"portfolioValue\": 1950.00,\n    \"totalValue\": 2450.00,\n    \"positions\": [{\n      \"ticker\": \"AAPL\",\n      \"totalShares\": 10,\n      \"avgBuyPrice\": 182.63,\n      \"currentPrice\": 195.00,\n      \"currentValue\": 1950.00,\n      \"profitLoss\": 123.70\n    }]\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Unauthorized",
+                                                           "status":  "Unauthorized",
+                                                           "code":  401,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 401,\n  \"message\": \"Invalid or missing token\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Get Order History",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/orders/history?page=1\u0026limit=10",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "orders",
+                                                                               "history"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "page",
+                                                                                    "value":  "1"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "limit",
+                                                                                    "value":  "10"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{member_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"data\": [], \"total\": 0, \"page\": 1, \"limit\": 10 },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Unauthorized",
+                                                           "status":  "Unauthorized",
+                                                           "code":  401,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 401,\n  \"message\": \"Invalid or missing token\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Wallet",
+                     "item":  [
+                                  {
+                                      "name":  "Get Balance",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/wallet/balance",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "wallet",
+                                                                               "balance"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{member_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"balance\": 2500.00 },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Unauthorized",
+                                                           "status":  "Unauthorized",
+                                                           "code":  401,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 401,\n  \"message\": \"Invalid or missing token\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Deposit",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/wallet/deposit",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "wallet",
+                                                                               "deposit"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{member_token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"amount\": 1000\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "Created",
+                                                           "code":  201,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"transaction\": {\n      \"type\": \"deposit\",\n      \"status\": \"pending\",\n      \"amount\": 1000,\n      \"amountCents\": 100000,\n      \"paymentReference\": \"sim_9c4e3c4a-5d01-4c0b-8f2b-34cde9bdf111\"\n    },\n    \"paymentReference\": \"sim_9c4e3c4a-5d01-4c0b-8f2b-34cde9bdf111\",\n    \"paymentStatus\": \"pending\",\n    \"confirmationSignature\": \"f4b5f6e8d9128b7c7c2d8f4df1c3f1af452d12e12e9cbbdcbad9c799bda7ad0e\"\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Bad Request",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"amount must be a positive number\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Confirm Deposit Callback",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/wallet/deposit/confirm",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "wallet",
+                                                                               "deposit",
+                                                                               "confirm"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"paymentReference\": \"sim_9c4e3c4a-5d01-4c0b-8f2b-34cde9bdf111\",\n  \"status\": \"succeeded\",\n  \"signature\": \"f4b5f6e8d9128b7c7c2d8f4df1c3f1af452d12e12e9cbbdcbad9c799bda7ad0e\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "Created",
+                                                           "code":  201,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"message\": \"Deposit confirmed and wallet credited\"\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Bad Request",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"Invalid payment callback signature\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Request Withdrawal",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/wallet/withdraw",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "wallet",
+                                                                               "withdraw"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{member_token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"amount\": 500\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "Created",
+                                                           "code":  201,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"transaction\": { \"type\": \"withdrawal\", \"amount\": 500, \"status\": \"pending\" },\n    \"message\": \"Withdrawal request submitted for review\"\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Hold Period",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"Withdrawals are locked for 48 hours after a deposit\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Get Transactions",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/wallet/transactions?page=1\u0026limit=10\u0026type=deposit",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "wallet",
+                                                                               "transactions"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "page",
+                                                                                    "value":  "1"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "limit",
+                                                                                    "value":  "10"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "type",
+                                                                                    "value":  "deposit"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{member_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"data\": [], \"total\": 0, \"page\": 1, \"limit\": 10 },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Bad Request",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"from must be a valid ISO 8601 date string\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "CMS â€” Pending Withdrawals",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/wallet/withdrawals/pending",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "wallet",
+                                                                               "withdrawals",
+                                                                               "pending"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"data\": [], \"total\": 0, \"page\": 1, \"limit\": 20 },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"Insufficient permissions\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "CMS â€” Review Withdrawal",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/wallet/withdrawals/{{transaction_id}}/review",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "wallet",
+                                                                               "withdrawals",
+                                                                               "{{transaction_id}}",
+                                                                               "review"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"action\": \"approved\",\n  \"note\": \"Verified and processed\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"message\": \"Withdrawal approved\" },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Already Reviewed",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"Transaction already reviewed\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "CMS â€” Manual Wallet Adjust",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/wallet/members/{{member_id}}/adjust",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "wallet",
+                                                                               "members",
+                                                                               "{{member_id}}",
+                                                                               "adjust"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"amount\": 100,\n  \"justification\": \"Promotional credit for early signup\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "Created",
+                                                           "code":  201,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"newBalance\": 2600.00 },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"Insufficient permissions\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Alerts",
+                     "item":  [
+                                  {
+                                      "name":  "Create Price Alert",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/alerts",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "alerts"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{member_token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"stockId\": \"{{stock_id}}\",\n  \"targetPrice\": 200.00\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "Created",
+                                                           "code":  201,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"_id\": \"alert1\", \"targetPrice\": 200.00, \"triggered\": false },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Bad Request",
+                                                           "status":  "Bad Request",
+                                                           "code":  400,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 400,\n  \"message\": \"stockId must be a mongodb id\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Get My Alerts",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/alerts",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "alerts"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{member_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": [],\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Unauthorized",
+                                                           "status":  "Unauthorized",
+                                                           "code":  401,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 401,\n  \"message\": \"Invalid or missing token\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "CMS",
+                     "item":  [
+                                  {
+                                      "name":  "Create CMS User",
+                                      "request":  {
+                                                      "method":  "POST",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/cms/users",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "cms",
+                                                                               "users"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     }
+                                                                 ],
+                                                      "body":  {
+                                                                   "mode":  "raw",
+                                                                   "raw":  "{\n  \"email\": \"leila@stockmarket.com\",\n  \"fullName\": \"Leila Hassan\",\n  \"role\": \"analyst\"\n}"
+                                                               }
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "Created",
+                                                           "code":  201,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"message\": \"CMS user created. Credentials sent to leila@stockmarket.com\" },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Duplicate Email",
+                                                           "status":  "Conflict",
+                                                           "code":  409,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 409,\n  \"message\": \"Email already in use\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "List CMS Users",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/cms/users",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "cms",
+                                                                               "users"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": [{ \"_id\": \"64cms1\", \"fullName\": \"Omar\", \"role\": \"administrator\" }],\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"Insufficient permissions\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Get CMS User By ID",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/cms/users/{{cms_user_id}}",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "cms",
+                                                                               "users",
+                                                                               "{{cms_user_id}}"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"_id\": \"{{cms_user_id}}\", \"fullName\": \"Omar\", \"role\": \"administrator\", \"isActive\": true },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Not Found",
+                                                           "status":  "Not Found",
+                                                           "code":  404,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 404,\n  \"message\": \"CMS user not found\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Deactivate CMS User",
+                                      "request":  {
+                                                      "method":  "PATCH",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/cms/users/{{cms_user_id}}/deactivate",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "cms",
+                                                                               "users",
+                                                                               "{{cms_user_id}}",
+                                                                               "deactivate"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": { \"isActive\": false },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"Insufficient permissions\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  }
+                              ]
+                 },
+                 {
+                     "name":  "Analytics",
+                     "item":  [
+                                  {
+                                      "name":  "Trading Volume",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/analytics/volume?stock_id={{stock_id}}\u0026granularity=day\u0026from=2025-01-01\u0026to=2025-12-31",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "analytics",
+                                                                               "volume"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "stock_id",
+                                                                                    "value":  "{{stock_id}}"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "granularity",
+                                                                                    "value":  "day"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "from",
+                                                                                    "value":  "2025-01-01"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "to",
+                                                                                    "value":  "2025-12-31"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": [\n    { \"date\": \"2025-01-01\", \"sharesTraded\": 1200, \"totalValue\": 60000.00 },\n    { \"date\": \"2025-01-02\", \"sharesTraded\": 850, \"totalValue\": 42500.00 }\n  ],\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"CMS access required\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Top Traded Stocks",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/analytics/stocks/top?limit=5\u0026page=1",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "analytics",
+                                                                               "stocks",
+                                                                               "top"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "limit",
+                                                                                    "value":  "5"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "page",
+                                                                                    "value":  "1"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"data\": [{ \"ticker\": \"AAPL\", \"tradeCount\": 450, \"totalVolume\": 12000 }],\n    \"total\": 1,\n    \"page\": 1,\n    \"limit\": 5\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"CMS access required\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "AUM",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/analytics/aum",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "analytics",
+                                                                               "aum"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"totalWallet\": 250000.00,\n    \"totalPositionsValue\": 750000.00,\n    \"totalAum\": 1000000.00\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"CMS access required\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Most Active Members",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/analytics/members/active?days=30\u0026limit=10",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "analytics",
+                                                                               "members",
+                                                                               "active"
+                                                                           ],
+                                                                  "query":  [
+                                                                                {
+                                                                                    "key":  "days",
+                                                                                    "value":  "30"
+                                                                                },
+                                                                                {
+                                                                                    "key":  "limit",
+                                                                                    "value":  "10"
+                                                                                }
+                                                                            ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": [{ \"fullName\": \"Adam Smith\", \"email\": \"adam@example.com\", \"tradeCount\": 42 }],\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"CMS access required\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Sector Allocation",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/analytics/sectors",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "analytics",
+                                                                               "sectors"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{cms_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"totalAum\": 1000000.00,\n    \"sectors\": [\n      { \"sector\": \"Technology\", \"sectorValue\": 300000.00, \"percentage\": 30.00 },\n      { \"sector\": \"Healthcare\", \"sectorValue\": 200000.00, \"percentage\": 20.00 }\n    ]\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"CMS access required\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Admin Summary",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/analytics/admin/summary",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "analytics",
+                                                                               "admin",
+                                                                               "summary"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{access_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"registeredMembersCount\": 128,\n    \"monthOverMonthGrowth\": {\n      \"thisMonth\": 18,\n      \"lastMonth\": 12,\n      \"growthRate\": 50\n    },\n    \"pendingWithdrawalsCount\": 4,\n    \"negativeWalletBalanceAlert\": {\n      \"key\": \"latest\",\n      \"refreshedAt\": \"2026-01-01T00:00:00.000Z\",\n      \"count\": 0,\n      \"members\": []\n    }\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"Insufficient permissions\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  },
+                                  {
+                                      "name":  "Negative Balance Alerts",
+                                      "request":  {
+                                                      "method":  "GET",
+                                                      "url":  {
+                                                                  "raw":  "{{base_url}}/analytics/admin/negative-balances",
+                                                                  "host":  [
+                                                                               "{{base_url}}"
+                                                                           ],
+                                                                  "path":  [
+                                                                               "analytics",
+                                                                               "admin",
+                                                                               "negative-balances"
+                                                                           ]
+                                                              },
+                                                      "header":  [
+                                                                     {
+                                                                         "key":  "Content-Type",
+                                                                         "value":  "application/json"
+                                                                     },
+                                                                     {
+                                                                         "key":  "Authorization",
+                                                                         "value":  "Bearer {{access_token}}"
+                                                                     }
+                                                                 ]
+                                                  },
+                                      "response":  [
+                                                       {
+                                                           "name":  "Success",
+                                                           "status":  "OK",
+                                                           "code":  200,
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"key\": \"latest\",\n    \"refreshedAt\": \"2026-01-01T00:00:00.000Z\",\n    \"count\": 1,\n    \"members\": [\n      {\n        \"memberId\": \"{{member_id}}\",\n        \"fullName\": \"Adam Smith\",\n        \"email\": \"adam@example.com\",\n        \"walletBalance\": -25,\n        \"walletBalanceCents\": -2500\n      }\n    ]\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       },
+                                                       {
+                                                           "name":  "Error - Forbidden",
+                                                           "status":  "Forbidden",
+                                                           "code":  403,
+                                                           "body":  "{\n  \"success\": false,\n  \"statusCode\": 403,\n  \"message\": \"Insufficient permissions\",\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                       }
+                                                   ]
+                                  }
+                              ]
+                 }
+             ]
+}

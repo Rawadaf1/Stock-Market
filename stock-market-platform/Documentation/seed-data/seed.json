@@ -1,0 +1,120 @@
+{
+  "cms_users": [
+    {
+      "_comment": "Super Admin — Omar (seeded automatically on boot)",
+      "fullName": "Omar — Super Admin",
+      "email": "omar@stockmarket.com",
+      "password": "Admin@123456 (set via ADMIN_DEFAULT_PASSWORD env)",
+      "role": "administrator",
+      "isActive": true
+    },
+    {
+      "_comment": "Analyst — Leila (created via POST /cms/users)",
+      "fullName": "Leila Hassan",
+      "email": "leila@stockmarket.com",
+      "role": "analyst",
+      "isActive": true
+    },
+    {
+      "_comment": "Support Agent",
+      "fullName": "Sara Khalil",
+      "email": "sara@stockmarket.com",
+      "role": "support_agent",
+      "isActive": true
+    }
+  ],
+  "stocks": [
+    {
+      "ticker": "AAPL",
+      "companyName": "Apple Inc.",
+      "sector": "Technology",
+      "currentPrice": 182.63,
+      "description": "Apple Inc. designs and manufactures consumer electronics, software, and online services.",
+      "isListed": true
+    },
+    {
+      "ticker": "MSFT",
+      "companyName": "Microsoft Corporation",
+      "sector": "Technology",
+      "currentPrice": 415.20,
+      "description": "Microsoft develops, licenses, and supports software, services, and devices.",
+      "isListed": true
+    },
+    {
+      "ticker": "JNJ",
+      "companyName": "Johnson & Johnson",
+      "sector": "Healthcare",
+      "currentPrice": 158.45,
+      "description": "Johnson & Johnson is a global healthcare company.",
+      "isListed": true
+    },
+    {
+      "ticker": "JPM",
+      "companyName": "JPMorgan Chase & Co.",
+      "sector": "Finance",
+      "currentPrice": 198.72,
+      "description": "JPMorgan Chase is a leading global financial services firm.",
+      "isListed": true
+    },
+    {
+      "ticker": "XOM",
+      "companyName": "Exxon Mobil Corporation",
+      "sector": "Energy",
+      "currentPrice": 112.34,
+      "description": "Exxon Mobil is one of the world's largest publicly traded oil and gas companies.",
+      "isListed": true
+    }
+  ],
+  "members": [
+    {
+      "_comment": "Test member — register via API then use this to verify",
+      "fullName": "Adam Smith",
+      "email": "adam@example.com",
+      "nationalId": "LB12345678",
+      "dateOfBirth": "1995-06-15",
+      "password": "SecurePass@123",
+      "isEmailVerified": true,
+      "walletBalance": 5000.00,
+      "walletBalanceCents": 500000,
+      "status": "active"
+    },
+    {
+      "fullName": "Mia Tanaka",
+      "email": "mia@example.com",
+      "nationalId": "LB87654321",
+      "dateOfBirth": "1990-03-22",
+      "password": "SecurePass@123",
+      "isEmailVerified": true,
+      "walletBalance": 12000.00,
+      "walletBalanceCents": 1200000,
+      "status": "active"
+    }
+  ],
+  "sample_transactions": [
+    {
+      "_comment": "Pending deposit created by POST /wallet/deposit before provider callback",
+      "memberEmail": "adam@example.com",
+      "type": "deposit",
+      "status": "pending",
+      "amount": 1000.00,
+      "amountCents": 100000,
+      "paymentReference": "sim_example_reference"
+    },
+    {
+      "_comment": "Withdrawal waiting for Omar/Sara review",
+      "memberEmail": "adam@example.com",
+      "type": "withdrawal",
+      "status": "pending",
+      "amount": 500.00,
+      "amountCents": 50000
+    }
+  ],
+  "sample_member_audits": [
+    {
+      "memberEmail": "adam@example.com",
+      "action": "suspended",
+      "reason": "Suspected fraudulent activity",
+      "processedBy": "omar@stockmarket.com"
+    }
+  ]
+}
