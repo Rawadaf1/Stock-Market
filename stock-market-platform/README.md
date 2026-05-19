@@ -16,29 +16,26 @@ A production-grade Stock Market Platform built with **NestJS** + **MongoDB**.
 
 ```
 src/
-├── auth/              # Registration, OTP, login (member + CMS)
-├── members/           # Member profiles, suspend/reinstate
-├── stocks/            # Stock catalogue, price history
-├── orders/            # Buy/sell orders, portfolio
-├── wallet/            # Deposits, withdrawals, transactions
-├── notifications/     # Email service, price alerts
-├── analytics/         # All analytics endpoints
-├── cms/               # CMS user management
+├── controllers/       # HTTP controllers grouped in one layer
+├── services/          # Business logic services grouped in one layer
+├── modules/           # NestJS feature modules and provider wiring
+├── schemas/           # Mongoose schemas grouped by domain
+├── dto/               # Request/query DTOs grouped by domain
+├── guards/            # JwtAuthGuard, RolesGuard, MemberGuard, auth strategy
+├── decorators/        # @CurrentUser, @Roles
+├── interceptors/      # Transform, logging, request timeout
+├── filters/           # AllExceptionsFilter
+├── pipes/             # ParseObjectIdPipe
+├── kafka/             # Kafka producer module, service, event contracts
+├── config/            # Environment validation
 ├── database/          # Seeder (seeds Omar as super-admin on boot)
-├── common/
-│   ├── guards/        # JwtAuthGuard, RolesGuard, MemberGuard
-│   ├── interceptors/  # TransformInterceptor, LoggingInterceptor
-│   ├── filters/       # AllExceptionsFilter
-│   ├── pipes/         # ParseObjectIdPipe
-│   └── decorators/    # @CurrentUser, @Roles
 ├── types/             # Shared enums and interfaces
-└── util/              # Pure utility functions
+└── utils/             # Pure utility functions
 Documentation/
 ├── postman_collection.json
 ├── schemas/
 └── seed-data/
 ```
-
 ## Setup
 
 ```bash

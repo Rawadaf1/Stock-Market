@@ -3,17 +3,17 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ThrottlerModule } from '@nestjs/throttler';
 
-import { KafkaModule } from './common/kafka/kafka.module';
-import { AuthModule } from './auth/auth.module';
-import { MembersModule } from './members/members.module';
-import { StocksModule } from './stocks/stocks.module';
-import { OrdersModule } from './orders/orders.module';
-import { WalletModule } from './wallet/wallet.module';
-import { NotificationsModule } from './notifications/notifications.module';
-import { AnalyticsModule } from './analytics/analytics.module';
-import { CmsModule } from './cms/cms.module';
-import { DatabaseModule } from './database/database.module';
-import { AppController } from './app.controller';
+import { KafkaModule } from './kafka/kafka.module';
+import { AuthModule } from './modules/auth.module';
+import { MembersModule } from './modules/members.module';
+import { StocksModule } from './modules/stocks.module';
+import { OrdersModule } from './modules/orders.module';
+import { WalletModule } from './modules/wallet.module';
+import { NotificationsModule } from './modules/notifications.module';
+import { AnalyticsModule } from './modules/analytics.module';
+import { CmsModule } from './modules/cms.module';
+import { DatabaseModule } from './modules/database.module';
+import { AppController } from './controllers/app.controller';
 import { validateEnvironment } from './config/env.validation';
 
 @Module({

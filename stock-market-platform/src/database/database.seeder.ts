@@ -3,8 +3,8 @@ import { ConfigService } from '@nestjs/config';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import * as bcrypt from 'bcryptjs';
-import { CmsUser, CmsUserDocument } from '../cms/schemas/cms-user.schema';
-import { CmsRole } from '../types';
+import { CmsUser, CmsUserDocument } from '../schemas/cms/cms-user.schema';
+import { CmsRole } from '../types/index';
 
 @Injectable()
 export class DatabaseSeeder implements OnApplicationBootstrap {
