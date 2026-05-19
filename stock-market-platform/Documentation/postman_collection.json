@@ -2,7 +2,7 @@
     "info":  {
                  "name":  "Stock Market Platform",
                  "_postman_id":  "stock-market-platform-2026",
-                 "description":  "Eurisko Backend Academy 2026 â€” Stock Market Platform API",
+                 "description":  "Eurisko Backend Academy 2026 Stock Market Platform API",
                  "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
              },
     "variable":  [
@@ -322,7 +322,7 @@
                                                    ]
                                   },
                                   {
-                                      "name":  "CMS â€” List All Members",
+                                      "name":  "CMS List All Members",
                                       "request":  {
                                                       "method":  "GET",
                                                       "url":  {
@@ -375,7 +375,7 @@
                                                    ]
                                   },
                                   {
-                                      "name":  "CMS â€” Get Member By ID",
+                                      "name":  "CMS Get Member By ID",
                                       "request":  {
                                                       "method":  "GET",
                                                       "url":  {
@@ -411,7 +411,7 @@
                                                    ]
                                   },
                                   {
-                                      "name":  "CMS â€” Suspend Member",
+                                      "name":  "CMS Suspend Member",
                                       "request":  {
                                                       "method":  "PATCH",
                                                       "url":  {
@@ -456,7 +456,7 @@
                                                    ]
                                   },
                                   {
-                                      "name":  "CMS â€” Reinstate Member",
+                                      "name":  "CMS Reinstate Member",
                                       "request":  {
                                                       "method":  "PATCH",
                                                       "url":  {
@@ -649,7 +649,7 @@
                                                    ]
                                   },
                                   {
-                                      "name":  "CMS â€” Create Stock",
+                                      "name":  "CMS Create Stock",
                                       "request":  {
                                                       "method":  "POST",
                                                       "url":  {
@@ -692,7 +692,7 @@
                                                    ]
                                   },
                                   {
-                                      "name":  "CMS â€” Update Stock / Price",
+                                      "name":  "CMS Update Stock / Price",
                                       "request":  {
                                                       "method":  "PATCH",
                                                       "url":  {
@@ -736,7 +736,7 @@
                                                    ]
                                   },
                                   {
-                                      "name":  "CMS â€” Delist Stock",
+                                      "name":  "CMS Delist Stock",
                                       "request":  {
                                                       "method":  "PATCH",
                                                       "url":  {
@@ -1168,7 +1168,7 @@
                                                    ]
                                   },
                                   {
-                                      "name":  "CMS â€” Pending Withdrawals",
+                                      "name":  "CMS Pending Withdrawals",
                                       "request":  {
                                                       "method":  "GET",
                                                       "url":  {
@@ -1205,7 +1205,7 @@
                                                    ]
                                   },
                                   {
-                                      "name":  "CMS â€” Review Withdrawal",
+                                      "name":  "CMS Review Withdrawal",
                                       "request":  {
                                                       "method":  "PATCH",
                                                       "url":  {
@@ -1251,7 +1251,7 @@
                                                    ]
                                   },
                                   {
-                                      "name":  "CMS â€” Manual Wallet Adjust",
+                                      "name":  "CMS Manual Wallet Adjust",
                                       "request":  {
                                                       "method":  "POST",
                                                       "url":  {
