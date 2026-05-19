@@ -83,9 +83,6 @@ then credits the wallet.
 Wallet movements and order writes use MongoDB transactions and cents-backed balance fields.
 After buy/sell execution, the API publishes `portfolio.updated` for dashboard consumers.
 
-For live email testing, use a real recipient email such as `shipitweblb@gmail.com`. Placeholder
-`@example.com` addresses are only for static examples and will bounce.
-
 ## Commit Convention
 
 ```
