@@ -4,7 +4,7 @@
 ```json
 {
   "fullName": "Adam Smith",
-  "email": "adam@example.com",
+  "email": "shipitweblb@gmail.com",
   "nationalId": "LB12345678",
   "dateOfBirth": "1995-06-15T00:00:00.000Z",
   "password": "<bcrypt-hashed>",
@@ -133,7 +133,7 @@
     {
       "memberId": "<ObjectId ref members>",
       "fullName": "Adam Smith",
-      "email": "adam@example.com",
+      "email": "shipitweblb@gmail.com",
       "walletBalance": -25.00,
       "walletBalanceCents": -2500
     }

@@ -61,7 +61,7 @@
                                                                  ],
                                                       "body":  {
                                                                    "mode":  "raw",
-                                                                   "raw":  "{\n  \"fullName\": \"Adam Smith\",\n  \"email\": \"adam@example.com\",\n  \"nationalId\": \"LB12345678\",\n  \"dateOfBirth\": \"1995-06-15\"\n}"
+                                                                   "raw":  "{\n  \"fullName\": \"Adam Smith\",\n  \"email\": \"shipitweblb@gmail.com\",\n  \"nationalId\": \"LB12345678\",\n  \"dateOfBirth\": \"1995-06-15\"\n}"
                                                                }
                                                   },
                                       "response":  [
@@ -101,7 +101,7 @@
                                                                  ],
                                                       "body":  {
                                                                    "mode":  "raw",
-                                                                   "raw":  "{\n  \"email\": \"adam@example.com\",\n  \"otp\": \"123456\"\n}"
+                                                                   "raw":  "{\n  \"email\": \"shipitweblb@gmail.com\",\n  \"otp\": \"123456\"\n}"
                                                                }
                                                   },
                                       "response":  [
@@ -141,7 +141,7 @@
                                                                  ],
                                                       "body":  {
                                                                    "mode":  "raw",
-                                                                   "raw":  "{\n  \"email\": \"adam@example.com\",\n  \"password\": \"SecurePass@123\"\n}"
+                                                                   "raw":  "{\n  \"email\": \"shipitweblb@gmail.com\",\n  \"password\": \"SecurePass@123\"\n}"
                                                                }
                                                   },
                                       "response":  [
@@ -181,7 +181,7 @@
                                                                  ],
                                                       "body":  {
                                                                    "mode":  "raw",
-                                                                   "raw":  "{\n  \"email\": \"adam@example.com\",\n  \"password\": \"SecurePass@123\"\n}"
+                                                                   "raw":  "{\n  \"email\": \"shipitweblb@gmail.com\",\n  \"password\": \"SecurePass@123\"\n}"
                                                                }
                                                   },
                                       "response":  [
@@ -262,7 +262,7 @@
                                                                  ],
                                                       "body":  {
                                                                    "mode":  "raw",
-                                                                   "raw":  "{\n  \"email\": \"adam@example.com\"\n}"
+                                                                   "raw":  "{\n  \"email\": \"shipitweblb@gmail.com\"\n}"
                                                                }
                                                   },
                                       "response":  [
@@ -311,7 +311,7 @@
                                                            "name":  "Success",
                                                            "status":  "OK",
                                                            "code":  200,
-                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"64abc123\",\n    \"fullName\": \"Adam Smith\",\n    \"email\": \"adam@example.com\",\n    \"walletBalance\": 1500.00,\n    \"status\": \"active\"\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"64abc123\",\n    \"fullName\": \"Adam Smith\",\n    \"email\": \"shipitweblb@gmail.com\",\n    \"walletBalance\": 1500.00,\n    \"status\": \"active\"\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
                                                        },
                                                        {
                                                            "name":  "Error - Unauthorized",
@@ -400,7 +400,7 @@
                                                            "name":  "Success",
                                                            "status":  "OK",
                                                            "code":  200,
-                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"{{member_id}}\",\n    \"fullName\": \"Adam Smith\",\n    \"email\": \"adam@example.com\",\n    \"walletBalance\": 1500.00,\n    \"status\": \"active\"\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"{{member_id}}\",\n    \"fullName\": \"Adam Smith\",\n    \"email\": \"shipitweblb@gmail.com\",\n    \"walletBalance\": 1500.00,\n    \"status\": \"active\"\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
                                                        },
                                                        {
                                                            "name":  "Error - Not Found",
@@ -527,7 +527,7 @@
                                                            "name":  "Success",
                                                            "status":  "OK",
                                                            "code":  200,
-                                                           "body":  "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"memberId\": \"{{member_id}}\",\n      \"action\": \"suspended\",\n      \"reason\": \"Suspected fraudulent activity\",\n      \"processedBy\": {\n        \"fullName\": \"Omar Super Admin\",\n        \"email\": \"omar@example.com\",\n        \"role\": \"administrator\"\n      },\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\"\n    }\n  ],\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"memberId\": \"{{member_id}}\",\n      \"action\": \"suspended\",\n      \"reason\": \"Suspected fraudulent activity\",\n      \"processedBy\": {\n        \"fullName\": \"Omar Super Admin\",\n        \"email\": \"omar@stockmarket.com\",\n        \"role\": \"administrator\"\n      },\n      \"createdAt\": \"2026-01-01T00:00:00.000Z\"\n    }\n  ],\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
                                                        },
                                                        {
                                                            "name":  "Error - Forbidden",
@@ -1718,7 +1718,7 @@
                                                            "name":  "Success",
                                                            "status":  "OK",
                                                            "code":  200,
-                                                           "body":  "{\n  \"success\": true,\n  \"data\": [{ \"fullName\": \"Adam Smith\", \"email\": \"adam@example.com\", \"tradeCount\": 42 }],\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": [{ \"fullName\": \"Adam Smith\", \"email\": \"shipitweblb@gmail.com\", \"tradeCount\": 42 }],\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
                                                        },
                                                        {
                                                            "name":  "Error - Forbidden",
@@ -1836,7 +1836,7 @@
                                                            "name":  "Success",
                                                            "status":  "OK",
                                                            "code":  200,
-                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"key\": \"latest\",\n    \"refreshedAt\": \"2026-01-01T00:00:00.000Z\",\n    \"count\": 1,\n    \"members\": [\n      {\n        \"memberId\": \"{{member_id}}\",\n        \"fullName\": \"Adam Smith\",\n        \"email\": \"adam@example.com\",\n        \"walletBalance\": -25,\n        \"walletBalanceCents\": -2500\n      }\n    ]\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
+                                                           "body":  "{\n  \"success\": true,\n  \"data\": {\n    \"key\": \"latest\",\n    \"refreshedAt\": \"2026-01-01T00:00:00.000Z\",\n    \"count\": 1,\n    \"members\": [\n      {\n        \"memberId\": \"{{member_id}}\",\n        \"fullName\": \"Adam Smith\",\n        \"email\": \"shipitweblb@gmail.com\",\n        \"walletBalance\": -25,\n        \"walletBalanceCents\": -2500\n      }\n    ]\n  },\n  \"timestamp\": \"2026-01-01T00:00:00.000Z\"\n}"
                                                        },
                                                        {
                                                            "name":  "Error - Forbidden",
